@@ -5,7 +5,6 @@ use advent_of_code::utils::read_input;
 const DAY: u8 = 3;
 
 pub fn part_one(input: &str) -> u64 {
-
     let mut trees: Vec<char> = vec![];
 
     let max_r = input.lines().count();
@@ -16,7 +15,6 @@ pub fn part_one(input: &str) -> u64 {
         for ch in line.chars() {
             trees.push(ch);
         }
-
     }
 
     let mut count = 0;
@@ -36,8 +34,11 @@ fn find_squares(trees: &Vec<char>, x: usize, y: usize, max_c: usize, max_r: usiz
     let mut count = 0;
     let mut i = 1;
 
-    while y+i < max_r && x+i < max_c {
-        if trees[(y+i) * max_r + x+i] == '#' && trees[(y+i) * max_r + x] == '#' && trees[y* max_r + x+i] == '#'{
+    while y + i < max_r && x + i < max_c {
+        if trees[(y + i) * max_r + x + i] == '#'
+            && trees[(y + i) * max_r + x] == '#'
+            && trees[y * max_r + x + i] == '#'
+        {
             count += 1;
         }
         i += 1;
@@ -46,12 +47,13 @@ fn find_squares(trees: &Vec<char>, x: usize, y: usize, max_c: usize, max_r: usiz
 }
 
 pub fn part_two(input: &str) -> u64 {
-
     let mut trees: HashSet<(i32, i32)> = HashSet::new();
     let mut count = 0;
     for (c, line) in input.lines().enumerate() {
         for (r, ch) in line.chars().enumerate() {
-            if ch == '#' { trees.insert((r as i32, c as i32)); }
+            if ch == '#' {
+                trees.insert((r as i32, c as i32));
+            }
         }
     }
 
@@ -66,10 +68,8 @@ pub fn part_two(input: &str) -> u64 {
         }
     }
 
-
     count / 4
 }
-
 
 fn main() {
     let input = read_input(DAY);
@@ -81,32 +81,35 @@ fn main() {
 mod tests {
     use super::*;
 
-    const EXAMPLE: [&str;4] = [
-"\
+    const EXAMPLE: [&str; 4] = [
+        "\
 #...#
 .....
 .....
 .....
 #...#",
-"\
+        "\
 .#..#
 .....
 .....
 .#..#
 .....
-","\
+",
+        "\
 #...#..
 .......
 ..#...#
 .......
 #...#..
 .......
-..#...#","\
+..#...#",
+        "\
 #####
 #####
 #####
 #####
-#####"];
+#####",
+    ];
 
     #[test]
     fn part_one_example() {

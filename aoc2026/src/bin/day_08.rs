@@ -29,7 +29,24 @@ fn get_value(line: &str) -> &str {
 }
 
 pub fn part_two(input: &str) -> String {
-    String::new()
+    let lines: Vec<&str> = input.lines().collect();
+    let seed: Vec<char> = get_value(lines[0]).chars().collect();
+    let start: u64 = get_value(lines[1]).parse::<u64>().unwrap() + 100_000_000_000_000;
+    let length: u64 = get_value(lines[2]).parse().unwrap();
+
+    (start - 1..start - 1 + length)
+        .map(|index| password_char(&seed, index))
+        .collect()
+}
+
+fn password_char(seed: &[char], mut index: u64) -> char {
+    let seed_length = seed.len() as u64;
+    while index >= seed_length {
+        let m = index - seed_length;
+        let n = ((1 + 8 * m).isqrt() - 1) / 2;
+        index = n * (n + 5) / 2 - m;
+    }
+    seed[index as usize]
 }
 
 fn main() {
@@ -62,9 +79,9 @@ Password length: 8
     fn part_two_example() {
         assert_eq!(part_two(EXAMPLE), "edebcaac");
     }
-//
-//     #[test]
-//     fn part_two_real() {
-//         assert_eq!(part_two(&read_input(DAY)), 0);
-//     }
+
+    #[test]
+    fn part_two_real() {
+        assert_eq!(part_two(&read_input(DAY)), "");
+    }
 }

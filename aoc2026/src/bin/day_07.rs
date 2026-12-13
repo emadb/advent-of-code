@@ -1,14 +1,14 @@
-use std::{collections::{HashMap, HashSet}, ops::Div};
+use std::{
+    collections::{HashMap, HashSet},
+    ops::Div,
+};
 
 use advent_of_code::utils::read_input;
 
 const DAY: u8 = 7;
 
-
 pub fn part_one(input: &str) -> String {
-    let lines: HashMap<String, Position>= input.lines().map(|l| {
-        parse_line(l)
-    }).collect();
+    let lines: HashMap<String, Position> = input.lines().map(|l| parse_line(l)).collect();
 
     let mut ats: HashMap<&String, Position> = lines
         .iter()
@@ -21,7 +21,10 @@ pub fn part_one(input: &str) -> String {
     let mut shovel: Option<(&String, Position)> = None;
 
     while shovel.is_none() {
-        shovel = ats.iter().find(|(na, _)| **na == "SHOVEL").map(|(na, pos)| (*na, pos.clone()));
+        shovel = ats
+            .iter()
+            .find(|(na, _)| **na == "SHOVEL")
+            .map(|(na, pos)| (*na, pos.clone()));
 
         if shovel.is_some() {
             break;
@@ -31,13 +34,17 @@ pub fn part_one(input: &str) -> String {
                 if let Some(Position::At(coord)) = ats.get(reference) {
                     let coord = parse_coord(coord);
                     let offset = parse_coord(offset);
-                    ats.insert(name, Position::At(format!("{},{}", coord.0 + offset.0, coord.1 + offset.1)));
+                    ats.insert(
+                        name,
+                        Position::At(format!("{},{}", coord.0 + offset.0, coord.1 + offset.1)),
+                    );
                 }
             }
 
             if let Position::Between(ref1, ref2) = pos {
-                if let Some(Position::At(coord1)) = ats.get(ref1) &&
-                    let Some(Position::At(coord2)) = ats.get(ref2) {
+                if let Some(Position::At(coord1)) = ats.get(ref1)
+                    && let Some(Position::At(coord2)) = ats.get(ref2)
+                {
                     let coord1 = parse_coord(coord1);
                     let coord2 = parse_coord(coord2);
                     let dest_x = (coord1.0 + coord2.0).div(2.0);
@@ -53,7 +60,6 @@ pub fn part_one(input: &str) -> String {
     }
 
     String::from("None")
-
 }
 
 #[derive(Debug)]
@@ -64,9 +70,9 @@ struct Line {
 
 #[derive(Debug, Clone)]
 enum Position {
-    At(String),                 // "10606,13707"
-    From(String, String),       // "+17,-161", "A"
-    Between(String, String),    // "F", "C"
+    At(String),              // "10606,13707"
+    From(String, String),    // "+17,-161", "A"
+    Between(String, String), // "F", "C"
 }
 
 fn parse_line(line: &str) -> (String, Position) {
@@ -75,9 +81,15 @@ fn parse_line(line: &str) -> (String, Position) {
     if parts.len() == 4 {
         (location, Position::At(parts[3].to_string()))
     } else if parts.len() == 5 {
-        (location, Position::From(parts[2].to_string(), parts[4].to_string()))
+        (
+            location,
+            Position::From(parts[2].to_string(), parts[4].to_string()),
+        )
     } else {
-        (location, Position::Between(parts[3].to_string(), parts[5].to_string()))
+        (
+            location,
+            Position::Between(parts[3].to_string(), parts[5].to_string()),
+        )
     }
 }
 fn parse_coord(s: &str) -> (f32, f32) {
@@ -85,10 +97,7 @@ fn parse_coord(s: &str) -> (f32, f32) {
     (parts.0.parse().unwrap(), parts.1.parse().unwrap())
 }
 
-pub fn part_two(input: &str) {
-
-
-}
+pub fn part_two(input: &str) {}
 
 fn main() {
     let input = read_input(DAY);
@@ -120,11 +129,11 @@ D is between E and B";
         assert_eq!(part_one(&read_input(DAY)), "10475,11012");
     }
 
-//     #[test]
-//     fn part_two_example() {
-//         assert_eq!(part_two(EXAMPLE), 0);
-//     }
-//
+    //     #[test]
+    //     fn part_two_example() {
+    //         assert_eq!(part_two(EXAMPLE), 0);
+    //     }
+    //
     #[test]
     fn part_two_real() {
         part_two(&read_input(DAY));

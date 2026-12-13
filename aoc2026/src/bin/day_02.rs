@@ -1,10 +1,14 @@
-use std::{collections::HashMap, time::Instant};
 use advent_of_code::utils::read_input;
+use std::{collections::HashMap, time::Instant};
 
 const DAY: u8 = 2;
 
 pub fn part_one(input: &str) -> u64 {
-    let distances: HashMap<char, usize> = [('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)].iter().cloned().collect();
+    let distances: HashMap<char, usize> =
+        [('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]
+            .iter()
+            .cloned()
+            .collect();
 
     let instructions: Vec<char> = input.chars().collect();
 
@@ -23,10 +27,12 @@ pub fn part_one(input: &str) -> u64 {
     travel as u64
 }
 
-
 pub fn part_two(input: &str) -> u64 {
-    let distances: HashMap<char, usize> = [('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)].iter().cloned().collect();
-
+    let distances: HashMap<char, usize> =
+        [('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]
+            .iter()
+            .cloned()
+            .collect();
 
     let mut instructions: Vec<char> = input.chars().collect();
     instructions.sort_by_key(|c| (distances[c] * 5) % 6);
@@ -65,9 +71,7 @@ mod tests {
         assert_eq!(part_one("roygbv"), 11);
         assert_eq!(part_one("vbgyor"), 30);
         assert_eq!(part_one("vvvvvv"), 35);
-
     }
-
 
     #[test]
     fn part_one_real() {

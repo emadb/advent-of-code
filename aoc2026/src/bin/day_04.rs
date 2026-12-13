@@ -2,7 +2,6 @@ use advent_of_code::utils::read_input;
 
 const DAY: u8 = 4;
 
-
 fn find_short_seq(barcode: Vec<char>) -> usize {
     let len = barcode.len();
 
@@ -22,17 +21,15 @@ fn find_short_seq(barcode: Vec<char>) -> usize {
                 temp[r] = ch;
             }
         }
-        if found {return m};
+        if found {
+            return m;
+        };
     }
     len
 }
 
 pub fn part_one(input: &str) -> usize {
-
-    let barcodes: Vec<Vec<char>> = input
-        .lines().
-        map(|l| l.chars().collect())
-        .collect();
+    let barcodes: Vec<Vec<char>> = input.lines().map(|l| l.chars().collect()).collect();
 
     let mut min = 0;
 
@@ -66,7 +63,7 @@ o??v???y
 ??b?????
 ???";
 
-const EXAMPLE2: &str = "\
+    const EXAMPLE2: &str = "\
 rro??
 ?g
 ?g???

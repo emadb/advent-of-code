@@ -1,4 +1,4 @@
-use std::{collections::{HashMap, HashSet, VecDeque}};
+use std::collections::{HashMap, HashSet, VecDeque};
 
 use advent_of_code::utils::read_input;
 
@@ -20,12 +20,10 @@ pub fn part_one(input: &str) -> u32 {
 
     let (corner_id, _) = nodes.iter().find(|(_, n)| n.len() == 2).unwrap();
 
-
     let size = nodes.len().isqrt();
     let center = size / 2;
 
     println!("> {size} {center}");
-
 
     let mut current = *corner_id;
     let mut neighbours = nodes[&current].clone();
@@ -91,13 +89,13 @@ mod tests {
         assert_eq!(part_one(&read_input(DAY)), 1582);
     }
 
-//     #[test]
-//     fn part_two_example() {
-//         assert_eq!(part_two(EXAMPLE), 0);
-//     }
-//
-//     #[test]
-//     fn part_two_real() {
-//         assert_eq!(part_two(&read_input(DAY)), 0);
-//     }
+    //     #[test]
+    //     fn part_two_example() {
+    //         assert_eq!(part_two(EXAMPLE), 0);
+    //     }
+    //
+    //     #[test]
+    //     fn part_two_real() {
+    //         assert_eq!(part_two(&read_input(DAY)), 0);
+    //     }
 }

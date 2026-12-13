@@ -5,22 +5,21 @@ use advent_of_code::utils::read_input;
 const DAY: u8 = 1;
 
 fn build_frequency_list(input: &str) -> Vec<(u32, i32)> {
-    let nums: Vec<u32> = input.split("\n").map(|c| {
-        c.parse::<u32>().unwrap()
-    }).collect();
+    let nums: Vec<u32> = input
+        .split("\n")
+        .map(|c| c.parse::<u32>().unwrap())
+        .collect();
 
     let mut freq: HashMap<u32, i32> = HashMap::new();
 
     for n in nums.iter() {
         match freq.get(n) {
             Some(f) => freq.insert(*n, f + 1),
-            None => freq.insert(*n, 1)
+            None => freq.insert(*n, 1),
         };
     }
 
-    let vector: Vec<(u32, i32)> = freq.iter()
-        .map(|(k, v)| (k.clone(), v.clone()))
-        .collect();
+    let vector: Vec<(u32, i32)> = freq.iter().map(|(k, v)| (k.clone(), v.clone())).collect();
 
     vector
 }
@@ -28,21 +27,17 @@ fn build_frequency_list(input: &str) -> Vec<(u32, i32)> {
 pub fn part_one(input: &str) -> u64 {
     let mut v = build_frequency_list(input);
 
-    v.sort_by_key(|(_k, v)| { -1 * v });
+    v.sort_by_key(|(_k, v)| -1 * v);
 
-    v.iter().take(3).fold(1, |acc, (k, _v)| {
-        acc * (*k) as u64
-    })
+    v.iter().take(3).fold(1, |acc, (k, _v)| acc * (*k) as u64)
 }
 
 pub fn part_two(input: &str) -> u64 {
     let mut v = build_frequency_list(input);
 
-    v.sort_by_key(|(_k, v)| { *v });
+    v.sort_by_key(|(_k, v)| *v);
 
-    v.iter().take(3).fold(1, |acc, (k, _v)| {
-        acc * (*k) as u64
-    })
+    v.iter().take(3).fold(1, |acc, (k, _v)| acc * (*k) as u64)
 }
 
 fn main() {
